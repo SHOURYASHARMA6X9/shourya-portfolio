@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, year, tags, link, repo } = project.data;
+---
+
+<article class="project-card">
+  <div class="project-head">
+    <h3>{title}</h3>
+    <span class="project-year">{year}</span>
+  </div>
+  <p>{description}</p>
+  {
+    tags.length > 0 && (
+      <ul class="tag-list">
+        {tags.map((tag) => (
+          <li>
+            <span class="tag">{tag}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    (link || repo) && (
+      <div class="project-links">
+        {link && (
+          <a href={link} target="_blank" rel="noopener">
+            Live site ↗
+          </a>
+        )}
+        {repo && (
+          <a href={repo} target="_blank" rel="noopener">
+            Source ↗
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>

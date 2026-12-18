@@ -1,0 +1,26 @@
+---
+import { SITE_TITLE, SOCIALS } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {SITE_TITLE}</p>
+    <ul class="footer-links">
+      {
+        SOCIALS.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              rel="me noopener"
+              target={href.startsWith('http') ? '_blank' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title="Projects" description="Things I've built and am working on — projects by Shourya Sharma.">
+  <header class="page-header">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Projects</h1>
+    <p>A few things I've built, broken, and learned from.</p>
+  </header>
+
+  {
+    projects.length > 0 ? (
+      <div class="project-grid">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    ) : (
+      <p>Projects coming soon.</p>
+    )
+  }
+</BaseLayout>

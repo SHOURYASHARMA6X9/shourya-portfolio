@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SOCIALS } from '../consts';
+---
+
+<BaseLayout title="About" description="About Shourya Sharma — background, interests, and how to get in touch.">
+  <div class="about">
+    <header class="page-header">
+      <p class="eyebrow">About</p>
+      <h1>About me</h1>
+      <p>A short introduction — replace this with your own story.</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Hi, I'm <strong>Shourya Sharma</strong>. I'm a writer and builder who enjoys turning
+        ideas into things — whether that's a small web app, a long-form essay, or a tidy
+        set of notes on something I just figured out.
+      </p>
+      <p>
+        This site is my home on the internet: a place for the projects I'm proud of and
+        the writing I want to keep. I believe in learning in public, writing to think,
+        and shipping small things often.
+      </p>
+      <h2>What I'm into</h2>
+      <ul>
+        <li>Building calm, fast, useful software for the web.</li>
+        <li>Writing about learning, craft, and the creative process.</li>
+        <li>Reading widely and keeping notes on what sticks.</li>
+      </ul>
+      <h2>Get in touch</h2>
+      <p>
+        The best way to reach me is by <a href="mailto:hello@example.com">email</a>, or
+        find me on <a href="https://github.com/SHOURYASHARMA6X9" target="_blank" rel="noopener">GitHub</a>.
+        I'm always happy to hear from people building interesting things.
+      </p>
+    </div>
+
+    <div class="hero-links">
+      {SOCIALS.map(({ label, href }) => (
+        <a class="button ghost" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          {label}
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

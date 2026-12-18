@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const posts = (
+  await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const featured = projects.filter((p) => p.data.featured);
+const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
+const latestPosts = posts.slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="eyebrow">Personal blog &amp; portfolio</p>
+    <h1>Hi, I'm Shourya Sharma.</h1>
+    <p class="lede">
+      I write about the things I'm learning, share the projects I'm building, and keep
+      notes along the way. Welcome to my corner of the internet.
+    </p>
+    <div class="hero-links">
+      <a class="button" href="/blog/">Read the blog</a>
+      <a class="button ghost" href="/projects/">See my work</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Selected work</h2>
+      <a class="section-link" href="/projects/">All projects →</a>
+    </div>
+    <div class="project-grid">
+      {shownProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="writing-heading">
+    <div class="section-head">
+      <h2 id="writing-heading">Latest writing</h2>
+      <a class="section-link" href="/blog/">All posts →</a>
+    </div>
+    <div class="post-list">
+      {latestPosts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>
